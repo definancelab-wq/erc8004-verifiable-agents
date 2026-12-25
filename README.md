@@ -1,43 +1,31 @@
-# Building Verifiable AI Agents on Ethereum (ERC-8004 & On-Chain Oracles)
+# Lesson 1: Inspect an On-Chain ERC-8004 Agent Record
 
-Starter repository for **Definance Lab — Course 10** (*Building Verifiable AI Agents on Ethereum*).
+Use Foundry's `cast` CLI to read an agent's registration URI directly from the canonical ERC-8004 `IdentityRegistry` on Ethereum Sepolia or Base Sepolia.
 
-## Canonical Testnet Registry Addresses (CREATE2)
+## 1. Query `tokenURI(uint256)`
 
-All official ERC-8004 singleton registries share deterministic addresses across **Ethereum Sepolia** (`11155111`) and **Base Sepolia** (`84532`):
-
-| Contract | Address |
-| :--- | :--- |
-| **IdentityRegistry** | `0x8004A818BFB912233c491871b3d84c89A494BD9e` |
-| **ReputationRegistry** | `0x8004B663056A597Dffe9eCcC1965A193B7388713` |
-| **ValidationRegistry** | `0x8004Cb1BF31DAf7788923b405b754f57acEB4272` |
-
-### RPC Endpoints & Explorers
-* **Ethereum Sepolia:** `https://rpc.sepolia.org` | Chain ID: `11155111`
-* **Base Sepolia:** `https://sepolia.base.org` | Chain ID: `84532` | Explorer: `https://sepolia.basescan.org`
-* **ERC-8004 Agent Explorer:** `https://8004scan.io`
-
-## Repository Structure
-
-```text
-.
-├── README.md
-├── lesson-01/
-│   └── README.md                # Foundry cast CLI commands
-├── lesson-02/
-│   ├── agent-card.json          # Sample ERC-8004 agent registration card
-│   └── resolve_agent.py         # Python web3.py URI & metadata resolver
-└── lesson-03/
-    └── aggregate_reputation.py  # Reputation aggregation & Sybil-filter script
-```
-
-## Quick Setup
+Replace `<AGENT_TOKEN_ID>` with a live token ID from [8004scan.io](https://8004scan.io):
 
 ```bash
-# Install Python dependencies
-pip install web3 requests
+# Ethereum Sepolia
+cast call 0x8004A818BFB912233c491871b3d84c89A494BD9e \
+  "tokenURI(uint256)(string)" <AGENT_TOKEN_ID> \
+  --rpc-url https://rpc.sepolia.org
 
-# (Optional) Install Foundry for Lesson 1 cast commands
-curl -L https://foundry.paradigm.xyz | bash
-foundryup
+# Base Sepolia
+cast call 0x8004A818BFB912233c491871b3d84c89A494BD9e \
+  "tokenURI(uint256)(string)" <AGENT_TOKEN_ID> \
+  --rpc-url https://sepolia.base.org
 ```
+
+## 2. Fetch and Inspect `agent-card.json`
+
+Replace `<RESOLVED_URI>` with the HTTPS URL or IPFS gateway URL returned by Step 1:
+
+```bash
+curl -s <RESOLVED_URI> | jq .
+```
+
+## What to Expect
+* Step 1 returns the agent's registered pointer—typically a web URL ending in `/.well-known/agent-card.json` or an immutable link such as `ipfs://...`.
+* Step 2 prints the structured JSON card containing declared capabilities, service endpoints (`mcp`, `a2a`, `web`), `agentWallet`, and optional `supportedTrust` models.
