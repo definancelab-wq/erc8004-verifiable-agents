@@ -1,0 +1,20 @@
+{
+  "name": "RWA Vault Risk Monitor v1",
+  "description": "Monitors mortgage-vault delinquency, utilization ratios, and oracle freshness.",
+  "capabilities": [
+    "risk-scoring",
+    "loan-tape-audit",
+    "alert-routing"
+  ],
+  "endpoints": {
+    "mcp": "https://risk-agent.example.com/mcp",
+    "a2a": "https://risk-agent.example.com/a2a",
+    "web": "https://risk-agent.example.com/api/v1/score"
+  },
+  "agentWallet": "0x0000000000000000000000000000000000000000",
+  "supportedTrust": [
+    "zkml",
+    "tee-oracle",
+    "stake-secured"
+  ]
+}
