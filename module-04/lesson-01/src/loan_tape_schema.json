@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Explicit field schema and declared threshold rules for mock mortgage-vault loan-tape monitoring.",
+  "fields": {
+    "fico": {
+      "type": "int",
+      "min": 300,
+      "max": 850,
+      "informational_lt": 660,
+      "pause_lt": 620
+    },
+    "dti_pct": {
+      "type": "float",
+      "min": 0.0,
+      "max": 100.0,
+      "informational_gt": 43.0,
+      "pause_gt": 50.0
+    },
+    "cltv_pct": {
+      "type": "float",
+      "min": 0.0,
+      "max": 150.0,
+      "informational_gt": 85.0,
+      "pause_gt": 95.0
+    },
+    "delinquency_rate_pct": {
+      "type": "float",
+      "min": 0.0,
+      "max": 100.0,
+      "informational_gt": 5.0,
+      "pause_gt": 10.0
+    },
+    "utilization_pct": {
+      "type": "float",
+      "min": 0.0,
+      "max": 100.0,
+      "informational_gt": 80.0,
+      "pause_gt": 90.0
+    },
+    "health_factor": {
+      "type": "float",
+      "min": 0.0,
+      "max": 10.0,
+      "informational_lt": 1.3,
+      "pause_lt": 1.1
+    },
+    "oracle_freshness_min": {
+      "type": "int",
+      "min": 0,
+      "max": 1440,
+      "informational_gt": 60,
+      "pause_gt": 120
+    }
+  }
+}
